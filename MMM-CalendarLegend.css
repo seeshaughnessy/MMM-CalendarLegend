@@ -1,0 +1,43 @@
+/*
+ * MMM-CalendarLegend.css
+ * Styling for the Calendar Legend
+ */
+
+/* The main container for the legend items */
+.MMM-CalendarLegend .legend-container {
+    /* Use a grid to auto-arrange the items into columns */
+    display: grid;
+    /* max-columns is passed from the JS config. This ensures the items wrap horizontally */
+    grid-template-columns: repeat(var(--max-columns), 1fr);
+    gap: 7px; /* Increase gap slightly for better pill separation */
+    width: 100%; 
+    padding: 5px;
+}
+
+/* Individual legend item (The Pill) */
+.MMM-CalendarLegend .legend-item {
+    display: inline-flex; /* Use inline-flex for the pill shape */
+    align-items: center;
+    justify-content: center; /* Center the text inside the pill */
+    padding: 3px 8px; /* Vertical and horizontal padding */
+    border-radius: 12px; /* Key for the pill shape (creates the rounded ends) */
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis;
+    /* Transition for a smooth visual effect (optional) */
+    transition: background-color 0.3s ease; 
+}
+
+/* The calendar name text */
+.MMM-CalendarLegend .legend-name {
+    font-size: 0.75em; /* Keep text small */
+    font-weight: 500;
+    /* The color of this text is set dynamically by the JS for contrast */
+}
+
+/* Optional: Make the header smaller/less pronounced */
+.MMM-CalendarLegend .module-header {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
